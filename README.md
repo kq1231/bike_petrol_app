@@ -1,34 +1,25 @@
-# Riverpod Architecture Starter
+# Bike Petrol App
 
-A production-ready Flutter starter template using **Riverpod** and **Clean Architecture** principles, based on the patterns taught by [Andrea Bizzotto (Code with Andrea)](https://codewithandrea.com/).
+Know how much petrol is left in your motorbike before you set off.
 
-## 🎯 Purpose
+Many motorbikes have no reliable fuel gauge. This app works it out instead: it adds up your refills, takes away what your journeys used, and shows what should be left.
 
-This template provides a solid foundation for building scalable Flutter applications with:
-- **Clear separation of concerns** through layered architecture
-- **Type-safe state management** using Riverpod
-- **Async initialization** handling with proper loading and error states
-- **Code generation** for reducing boilerplate
-- **Best practices** baked in from the start
+- **Dashboard:** petrol left, total refills and total used.
+- **Journeys:** log a ride, and the app works out the litres from the distance and your bike's mileage.
+- **Routes:** save the trips you make often, and see which ones you have enough petrol for.
+- **Warnings:** a banner tells you when the petrol left covers only your shortest routes, or none.
 
-## 📁 Project Structure
+Everything stays on your phone, in an [ObjectBox](https://objectbox.io/) database.
+
+## Run it
+
+```bash
+flutter pub get
+flutter run
 ```
-lib/
-├── common/              # Shared code used across features
-│   ├── providers/       # App-level providers (theme, auth, etc.)
-│   ├── widgets/         # Reusable UI components
-│   └── ...
-├── features/            # Feature modules (each feature is self-contained)
-│   └── counter/         # Example feature
-│       ├── providers/   # Feature-specific state management
-│       ├── screens/     # Feature screens
-│       ├── widgets/     # Feature-specific widgets (optional)
-│       ├── models/      # Feature domain models (optional)
-│       ├── repositories/# Feature data layer (optional)
-│       └── services/    # Feature services (optional)
-├── start/               # App initialization
-│   ├── providers/       # Startup provider
-│   └── widgets/         # Startup widget
-├── utils/               # Utility functions and extensions
-└── main.dart            # App entry point
-```
+
+Add your bike and its mileage in km per litre first, because every estimate depends on it.
+
+## How it's built
+
+Flutter and Riverpod, with one folder per feature in `lib/features/`. The dashboard asks the database for the totals instead of loading every record, so it stays quick as the history grows. See `dashboard_repository.dart`.
